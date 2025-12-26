@@ -1,0 +1,178 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "project1",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.20.0",
+      "toolsId": "d538e564-ba37-49d0-b8bd-2d6349cc8d8b"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/myservice/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.143.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "project1.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "PersonDetailsList",
+          "target": "PersonDetailsList"
+        },
+        {
+          "pattern": "PersonDetails({key}):?query:",
+          "name": "PersonDetailsObjectPage",
+          "target": "PersonDetailsObjectPage"
+        },
+        {
+          "name": "PersonDetails_PersonDetailstoPersonAttachmentsObjectPage",
+          "pattern": "PersonDetails({key})/PersonDetailstoPersonAttachments({PersonDetailstoPersonAttachmentsKey}):?query:",
+          "target": "PersonDetails_PersonDetailstoPersonAttachmentsObjectPage"
+        }
+      ],
+      "targets": {
+        "PersonDetailsList": {
+          "type": "Component",
+          "id": "PersonDetailsList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/PersonDetails",
+              "variantManagement": "Page",
+              "navigation": {
+                "PersonDetails": {
+                  "detail": {
+                    "route": "PersonDetailsObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "PersonDetailsObjectPage": {
+          "type": "Component",
+          "id": "PersonDetailsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/PersonDetails",
+              "content": {
+                "body": {
+                  "sections": {
+                    "Fragment": {
+                      "template": "project1.ext.fragment.Fragment",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "Upload"
+                      },
+                      "title": "Fragment"
+                    }
+                  }
+                }
+              },
+              "navigation": {
+                "PersonDetailstoPersonAttachments": {
+                  "detail": {
+                    "route": "PersonDetails_PersonDetailstoPersonAttachmentsObjectPage"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "PersonDetails_PersonDetailstoPersonAttachmentsObjectPage": {
+          "type": "Component",
+          "id": "PersonDetails_PersonDetailstoPersonAttachmentsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "navigation": {},
+              "contextPath": "/PersonDetails/PersonDetailstoPersonAttachments"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  }
+}
